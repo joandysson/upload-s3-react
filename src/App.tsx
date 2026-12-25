@@ -71,6 +71,7 @@ function App(): ReactElement {
     api
       .post("upload", data, {
         onUploadProgress: e => {
+          if (!e.total) return;
           const progress = Math.round((e.loaded * 100) / e.total);
           updateFile(uploadedFile.id, {
             progress
